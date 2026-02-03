@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Flashcards</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<div class="app">
+		<header class="app-header">
+			<h1 class="logo">Flashcards</h1>
+			<div class="header-actions">
+				<button class="btn" id="new-deck">New Deck</button>
+			</div>
+		</header>
+
+		<aside class="sidebar" aria-labelledby="decks-label">
+			<h2 id="decks-label">Decks</h2>
+			<ul class="decks" id="decks" role="list"></ul>
+		</aside>
+
+		<main class="main">
+			<section class="card-area">
+				<div class="cards-header" style="display:flex;align-items:center;gap:8px;justify-content:space-between;">
+					<h3 style="margin:0">Cards</h3>
+					<div style="display:flex;align-items:center;gap:8px;">
+						<input id="card-search" type="search" placeholder="Search cards" aria-label="Search cards" style="padding:.4rem .6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.06);">
+						<span id="search-count" aria-live="polite" style="min-width:48px;text-align:right;color:var(--muted)"></span>
+						<button class="btn" id="add-card">Add Card</button>
+					</div>
+				</div>
+
+				<ul class="cards-list" id="cards-list" aria-live="polite" style="list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:1rem;">
+					<li style="list-style:none;">
+						<article class="card" data-id="1">
+							<div class="card-inner">
+								<div class="card-front card-face">What is the capital of France?</div>
+								<div class="card-back card-face">Paris</div>
+							</div>
+							<div class="card-tools" style="display:flex;gap:6px;margin-top:8px;">
+								<button class="btn ghost btn-edit" data-action="edit">Edit</button>
+								<button class="btn ghost btn-delete" data-action="delete">Delete</button>
+							</div>
+						</article>
+					</li>
+				</ul>
+			</section>
+		</main>
+
+		<footer class="app-footer">
+			<small>&copy; 2026 Flashcards App</small>
+		</footer>
+	</div>
+
+		<!-- Modal: create / edit deck -->
+		<div class="modal-overlay" id="modal" aria-hidden="true">
+			<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+				<form class="modal-form" id="modal-form">
+					<h3 id="modal-title">New Deck</h3>
+					<label for="deck-name">Deck name</label>
+					<input id="deck-name" name="name" type="text" required maxlength="100">
+					<div class="modal-actions">
+						<button type="submit" class="btn" id="modal-save">Save</button>
+						<button type="button" class="btn ghost" id="modal-cancel">Cancel</button>
+					</div>
+					<input type="hidden" id="modal-id">
+				</form>
+			</div>
+		</div>
+
+
+	<!-- Card Modal: create / edit card -->
+	<div class="modal-overlay" id="card-modal" aria-hidden="true">
+		<div class="modal" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+			<form class="modal-form" id="card-modal-form">
+				<h3 id="card-modal-title">New Card</h3>
+				<label for="card-question">Question</label>
+				<input id="card-question" name="question" type="text" required maxlength="300">
+				<label for="card-answer">Answer</label>
+				<input id="card-answer" name="answer" type="text" required maxlength="300">
+				<div class="modal-actions">
+					<button type="submit" class="btn" id="card-modal-save">Save</button>
+					<button type="button" class="btn ghost" id="card-modal-cancel">Cancel</button>
+				</div>
+				<input type="hidden" id="card-modal-id">
+			</form>
+		</div>
+	</div>
+
+	<script src="storage.js" defer></script>
+	<script src="app.js" defer></script>
+</body>
+</html>
+

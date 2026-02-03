@@ -1,0 +1,13 @@
+{
+  "name": "ai-challenge-flashcards-a11y",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A11y audit runner for Flashcards app",
+  "scripts": {
+    "a11y": "node run_a11y.js"
+  },
+  "dependencies": {
+    "axe-core": "^4.7.2",
+    "puppeteer": "^20.7.1"
+  }
+}
